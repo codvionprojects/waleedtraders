@@ -1,0 +1,442 @@
+/* Shared navigation and corporate directory */
+.drawer-top,
+.logo,
+.contact-link,
+#menu,
+#dismiss,
+.legal,
+.signoff,
+.networks {
+  display: flex;
+  align-items: center;
+}
+.mast {
+  --inset: clamp(12px, 3vw, 68px);
+  position: fixed;
+  inset: clamp(10px, 1.2vw, 22px) var(--inset) auto;
+  z-index: 20;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto 1fr;
+  height: clamp(68px, 5.25vw, 90px);
+  padding-inline: clamp(20px, 2vw, 40px) clamp(12px, 1.1vw, 24px);
+  background: white;
+  color: var(--night);
+  border-radius: 18px;
+  box-shadow:
+    0 6px 32px #03113618,
+    inset 0 0 0 1px #04123b10;
+  transition:
+    height 0.32s,
+    translate 0.42s var(--ease),
+    box-shadow 0.32s;
+}
+.mast.scrolled {
+  height: 64px;
+  box-shadow: 0 8px 36px #0311362e;
+}
+.mast.away:not(:has(:focus-visible)) {
+  translate: 0 calc(-100% - 36px);
+}
+.mast .logo {
+  justify-self: start;
+}
+.logo {
+  gap: 0.48em;
+  font-size: clamp(20px, 1.72vw, 34px);
+  letter-spacing: -0.065em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.logo img {
+  width: 2.28em;
+  height: auto;
+}
+#primary {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.4vw, 10px);
+  font-size: clamp(14px, 1.04vw, 19px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+#primary a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  position: relative;
+}
+.mast #primary a {
+  padding: 0 clamp(12px, 1.3vw, 28px);
+  border-radius: 12px;
+  gap: 8px;
+  transition:
+    color 0.25s,
+    background 0.3s;
+}
+.mast #primary a[aria-current] {
+  color: #123ee9;
+  background: #edf2ff;
+}
+.mast #primary a[aria-current]::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: mark 0.4s var(--ease);
+}
+@keyframes mark {
+  from {
+    scale: 0;
+  }
+}
+.mast #primary a:not([aria-current]):is(:hover, :focus-visible) {
+  color: var(--blue);
+  background: #f4f6fa;
+}
+.mast #primary a:last-child {
+  display: none;
+}
+.contact-link {
+  justify-self: end;
+  gap: 1.3em;
+  min-height: 46px;
+  padding: 0 1.35em;
+  background: var(--blue);
+  color: white;
+  font-size: clamp(14px, 1vw, 19px);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  border-radius: 12px;
+  transition: background 0.35s;
+}
+.contact-link svg {
+  width: 1.35em;
+  height: 1.35em;
+  transform: rotate(-45deg);
+}
+.contact-link:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--night);
+}
+.contact-link:hover svg {
+  transform: rotate(0) translateX(3px);
+}
+#menu,
+#dismiss {
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+}
+#menu {
+  display: none;
+}
+#menu span,
+#dismiss span {
+  width: 23px;
+  display: grid;
+  gap: 5px;
+}
+:is(#menu, #dismiss) span:before,
+:is(#menu, #dismiss) span:after {
+  content: '';
+  height: 2px;
+  background: currentColor;
+}
+#dismiss span:before {
+  transform: translateY(3.5px) rotate(45deg);
+}
+#dismiss span:after {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+#drawer {
+  width: min(100%, 490px);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0 7vw 32px;
+  color: white;
+  background: #040d27;
+  overscroll-behavior: contain;
+  translate: 100%;
+  transition: translate 0.36s var(--ease);
+}
+#drawer.visible {
+  translate: 0;
+}
+#drawer::backdrop {
+  background: #020719b8;
+  opacity: 0;
+  transition: opacity 0.28s;
+}
+#drawer.visible::backdrop {
+  opacity: 1;
+}
+.drawer-top {
+  justify-content: space-between;
+  height: 80px;
+  border-bottom: 1px solid #ffffff33;
+}
+#drawer #primary {
+  display: grid;
+  gap: 0;
+  padding-block: 6vh;
+  counter-reset: page;
+}
+#drawer #primary a {
+  counter-increment: page;
+  font-size: clamp(24px, 6.8vw, 38px);
+  letter-spacing: -0.055em;
+  font-weight: 500;
+  padding: 17px 0;
+  border-bottom: 1px solid #ffffff26;
+}
+#drawer #primary a[aria-current] {
+  color: #9ab3ff;
+  border-color: #527aff;
+}
+#drawer #primary a:hover {
+  color: #b8ccff;
+}
+#drawer #primary a:before {
+  content: counter(page, decimal-leading-zero);
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #a2baff;
+  margin-right: 18px;
+}
+html.drawer-open {
+  overflow: hidden;
+}
+.closing {
+  background: white;
+  color: var(--night);
+  padding: clamp(54px, 6vw, 110px) var(--gutter) 28px;
+  border-top: 1px solid var(--line);
+}
+.directory {
+  display: grid;
+  grid-template-columns: 1.45fr 0.8fr 1fr 1.15fr;
+  gap: 4vw;
+}
+.directory > * {
+  min-width: 0;
+}
+.directory h2,
+.directory b {
+  display: block;
+  font-size: clamp(17px, 1.3vw, 25px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+.directory address {
+  font-style: normal;
+}
+.directory :is(p, address, nav),
+.networks {
+  font-size: clamp(14px, 1.02vw, 19px);
+  line-height: 1.65;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.directory p {
+  max-width: 31ch;
+  margin: 22px 0;
+}
+.directory :is(h2, b) {
+  color: var(--night);
+}
+.directory :is(address, nav) :is(a, span),
+.networks a,
+.legal a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+}
+.directory address span {
+  min-height: 30px;
+}
+.directory address small {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+.directory svg,
+.legal svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(-45deg);
+}
+.directory a:not(.logo),
+.legal > :is(a, button) {
+  transition:
+    color 0.3s,
+    translate 0.35s var(--ease);
+}
+.directory a:is(:hover, :focus-visible, [aria-current]),
+.legal > :is(a, button):hover {
+  color: var(--blue);
+  translate: 3px;
+}
+.directory a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: #7191ff;
+  text-underline-offset: 6px;
+}
+.directory a:hover svg {
+  transform: none;
+}
+.networks {
+  display: flex;
+  gap: 0 14px;
+  flex-wrap: wrap;
+}
+.signoff {
+  justify-content: space-between;
+  line-height: 1.25;
+  letter-spacing: -0.055em;
+  font-weight: 650;
+  font-size: 6.4vw;
+  margin: 4vw 0 3vw;
+}
+.signoff svg {
+  width: 1.18em;
+  height: 1.18em;
+  stroke-width: 1.25;
+  color: var(--blue);
+  transform: rotate(-45deg);
+}
+.signoff:hover svg {
+  transform: rotate(0);
+}
+.legal {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  gap: 0 26px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+}
+.legal small {
+  margin: 0 auto 0 0;
+  font-size: inherit;
+}
+.legal .top svg {
+  transform: rotate(-90deg);
+}
+.legal dialog {
+  color: var(--ink);
+}
+
+@media (max-width: 959px) {
+  .mast {
+    display: flex;
+    gap: 18px;
+    height: 64px;
+  }
+  .mast #primary {
+    display: none;
+  }
+  #menu {
+    display: flex;
+  }
+  .contact-link {
+    margin-left: auto;
+  }
+  .directory {
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 6vw;
+  }
+  .legal small {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .mast {
+    gap: 6px;
+    padding-inline: 13px 9px;
+    border-radius: 14px;
+  }
+  .logo {
+    font-size: clamp(16px, 4.6vw, 21px);
+  }
+  .contact-link {
+    font-size: 13px;
+    padding: 0 11px;
+    min-height: 44px;
+    border-radius: 10px;
+  }
+  .contact-link svg {
+    display: none;
+  }
+  #menu {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .directory {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 28px 4vw;
+  }
+  .identity,
+  .directory address {
+    grid-column: 1/-1;
+  }
+  .identity .logo {
+    font-size: 23px;
+  }
+  .directory p {
+    margin: 16px 0 6px;
+    max-width: 36ch;
+  }
+  .directory h2,
+  .directory b {
+    margin-bottom: 10px;
+  }
+  .legal {
+    gap: 0 14px;
+    font-size: 13px;
+  }
+  .signoff {
+    margin: 40px 0 24px;
+  }
+}
+@media (max-width: 359px) {
+  .mast {
+    gap: 3px;
+    padding-inline: 9px 4px;
+    --inset: 7px;
+  }
+  .contact-link {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+}
+@media (scripting: none) and (max-width: 959px) {
+  .mast {
+    position: relative;
+    height: auto;
+    padding-block: 14px;
+    flex-wrap: wrap;
+    inset: 0;
+    background: white;
+  }
+  .mast #primary {
+    display: flex;
+    order: 3;
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+  #menu {
+    display: none;
+  }
+}
